@@ -13,11 +13,11 @@ make run
 ## How to Use
 1. Run the container
 ```shell
-podman run --rm -it -p 1080:1080 ghcr.io/martindg/prism6
+podman run --rm -it --net=host -p 1080:1080 ghcr.io/martindg/prism6
 ```
 (or if you prefer Docker)
 ```shell
-docker run --rm -it -p 1080:1080 ghcr.io/martindg/prism6
+docker run --rm -it --net=host -p 1080:1080 ghcr.io/martindg/prism6
 ```
 
 2. Validate the connection
