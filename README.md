@@ -10,7 +10,26 @@ make build
 make run
 ```
 
-The proxy listens on `127.0.0.1:1080` and `[::1]:1080`.
+## How to Use
+1. Run the container
+```shell
+podman run --rm -it -p 1080:1080 ghcr.io/martindg/prism6
+```
+(or if you prefer Docker)
+```shell
+docker run --rm -it -p 1080:1080 ghcr.io/martindg/prism6
+```
+
+2. Validate the connection
+Specify the SOCKS5 proxy scheme; a bare `-x [::1]:1080` makes curl assume an
+HTTP proxy.
+
+These 2 invocations should return different IPv6 addresses assuming such are available.
+
+```shell
+curl -6 --socks5-hostname '[::1]:1080' https://ifconfig.io
+curl -6 --socks5-hostname '[::1]:1080' https://ifconfig.io
+```
 
 ## IPv6 host generation
 
@@ -29,14 +48,3 @@ ipv6_host() {
 ipv6_host '2001:db8:1234:5678:'
 ```
 
-## Test with curl
-
-Specify the SOCKS5 proxy scheme; a bare `-x [::1]:1080` makes curl assume an
-HTTP proxy.
-
-These 2 invocations should return different IPv6 addresses assuming such are available.
-
-```shell
-curl -6 --socks5-hostname '[::1]:1080' https://ifconfig.io
-curl -6 --socks5-hostname '[::1]:1080' https://ifconfig.io
-```
